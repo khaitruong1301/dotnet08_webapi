@@ -1,0 +1,111 @@
+create DATABASE QuanLyBanHang;
+use QuanLyBanHang;
+
+create table KhachHang(
+    Id int identity(1,1),
+    HoTen nvarchar(100),
+    DiaChi nvarchar(200),
+    SoDienThoai nvarchar(15),
+    Email nvarchar(100),
+    DaXoa bit
+)
+
+create table SanPham(
+    Id int identity(1,1),
+    Ten nvarchar(100),
+    Gia float,
+    SoLuong float,
+    DaXoa bit
+)
+
+create table DonHang(
+    Id int identity(1,1),
+    KhachHangId int,
+    NgayDat datetime,
+    DaXoa bit
+)
+
+
+select * from KhachHang;
+
+select * from DonHang;
+
+select * from SanPham;
+
+/*Thêm dữ liệu  cho bảng sản phẩm*/
+insert into SanPham(Ten, Gia, SoLuong, DaXoa)
+values
+('SanPham A', 100000, 10, 0),
+('SanPham B', 200000, 5, 0);
+
+
+/*Đối với quan hệ nhiều nhiều giữa đơn hàng và sản phẩm thì sinh ra table 3*/
+
+create table DonHang_SanPham(
+    DonHangId int not null,
+    SanPhamId int not null,
+    GiaBan float, /*Giá ở thời điểm bán*/
+    SoLuong int /*Số lượng bán*/,
+    DaXoa bit
+);
+
+alter table DonHang_SanPham
+add constraint FK_SanPham_DonHang_DonHang foreign key (DonHangId) references DonHang(Id);
+
+alter table DonHang_SanPham
+add constraint FK_SanPham_DonHang_SanPham foreign key (SanPhamId) references SanPham(Id);
+
+/*Khoá chính của bảng nhiều nhiều thường từ 2 khoá ngoại trở lên*/
+alter table DonHang_SanPham
+add constraint PK_DonHang_SanPham primary key (DonHangId, SanPhamId);
+
+
+
+/*Thêm dữ liệu khách hàng*/
+insert into KhachHang(HoTen, DiaChi, SoDienThoai, Email, DaXoa)
+values
+('Nguyen Van A', '123 Le Loi, TP HCM', '0909123456', 'a@gmail.com', 0),
+('Tran Thi B', '456 Nguyen Trai, TP HCM', '0909876543', 'b@gmail.com', 0);
+
+/*Thêm dữ liệu đơn hàng*/
+insert into DonHang(KhachHangId, NgayDat, DaXoa)
+values
+(1, '2024-06-01', 0),
+(2, '2024-06-02', 0);
+
+insert into DonHang(KhachHangId, NgayDat, DaXoa)
+values
+(3, '2024-06-03', 0)
+
+
+/*Thêm ràng buộc khoá chính*/
+alter table KhachHang
+add constraint PK_KhachHang primary key (Id);
+
+alter table SanPham
+add constraint PK_SanPham primary key (Id);
+
+alter table DonHang
+add constraint PK_DonHang primary key (Id);
+
+/*Thêm ràng buộc khoá ngoại*/
+alter table DonHang
+add constraint FK_DonHang_KhachHang foreign key (KhachHangId) references KhachHang(Id);
+
+delete from DonHang where Id = 3;
+
+/*
+    Thêm dữ liệu DonHang_SanPham
+    khách hàng 1 mua 2 sản phẩm 1 2 số lượng mỗi cái 3
+
+*/
+insert into DonHang_SanPham(DonHangId, SanPhamId, GiaBan, SoLuong, DaXoa)
+values
+(1, 1, 100000, 3, 0),
+(1, 2, 200000, 3, 0)
+
+insert into DonHang_SanPham(DonHangId, SanPhamId, GiaBan, SoLuong, DaXoa)
+values
+(2, 1, 100000, 2, 0),
+(2, 2, 200000, 1, 0);
+

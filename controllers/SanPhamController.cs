@@ -56,7 +56,6 @@ namespace be_webapi.Controllers
         {
             await _context.Database.ExecuteSqlRawAsync(
                 @$"INSERT INTO SanPhams (Ten, Gia, SoLuong, DaXoa) VALUES (N'{sanPham.Ten}', {sanPham.Gia}, {sanPham.SoLuong}, False)"
-         
             );
             return Ok(sanPham);
         }

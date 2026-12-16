@@ -80,8 +80,13 @@ namespace be_webapi.Migrations
                     b.Property<decimal>("Gia")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<int>("SoLuong")
-                        .HasColumnType("int");
+                    b.Property<string>("MoTa")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<double>("SoLuong")
+                        .HasColumnType("float");
 
                     b.Property<string>("Ten")
                         .IsRequired()
