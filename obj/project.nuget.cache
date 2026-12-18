@@ -1,11 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "pPl0begZy7g=",
+  "dgSpecHash": "Us8pkyBSnio=",
   "success": true,
   "projectFilePath": "/Volumes/Cybersoft/dotnet08/dotnet08_be_web_api/be_webapi/be_webapi.csproj",
   "expectedPackageFiles": [
     "/Users/khai/.nuget/packages/azure.core/1.47.1/azure.core.1.47.1.nupkg.sha512",
     "/Users/khai/.nuget/packages/azure.identity/1.14.2/azure.identity.1.14.2.nupkg.sha512",
+    "/Users/khai/.nuget/packages/castle.core/5.2.1/castle.core.5.2.1.nupkg.sha512",
     "/Users/khai/.nuget/packages/humanizer.core/2.14.1/humanizer.core.2.14.1.nupkg.sha512",
     "/Users/khai/.nuget/packages/microsoft.aspnetcore.openapi/10.0.12/microsoft.aspnetcore.openapi.10.0.12.nupkg.sha512",
     "/Users/khai/.nuget/packages/microsoft.bcl.asyncinterfaces/8.0.0/microsoft.bcl.asyncinterfaces.8.0.0.nupkg.sha512",
@@ -26,6 +27,7 @@
     "/Users/khai/.nuget/packages/microsoft.entityframeworkcore.abstractions/10.0.0/microsoft.entityframeworkcore.abstractions.10.0.0.nupkg.sha512",
     "/Users/khai/.nuget/packages/microsoft.entityframeworkcore.analyzers/10.0.0/microsoft.entityframeworkcore.analyzers.10.0.0.nupkg.sha512",
     "/Users/khai/.nuget/packages/microsoft.entityframeworkcore.design/10.0.0/microsoft.entityframeworkcore.design.10.0.0.nupkg.sha512",
+    "/Users/khai/.nuget/packages/microsoft.entityframeworkcore.proxies/10.0.0/microsoft.entityframeworkcore.proxies.10.0.0.nupkg.sha512",
     "/Users/khai/.nuget/packages/microsoft.entityframeworkcore.relational/10.0.0/microsoft.entityframeworkcore.relational.10.0.0.nupkg.sha512",
     "/Users/khai/.nuget/packages/microsoft.entityframeworkcore.sqlserver/10.0.0/microsoft.entityframeworkcore.sqlserver.10.0.0.nupkg.sha512",
     "/Users/khai/.nuget/packages/microsoft.extensions.apidescription.server/10.0.0/microsoft.extensions.apidescription.server.10.0.0.nupkg.sha512",

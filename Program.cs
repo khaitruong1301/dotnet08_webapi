@@ -1,5 +1,8 @@
 using be_webapi.Models;
+using be_webapi.models.db_cybersoft_marketplace;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Proxies;
+using Microsoft.Extensions.Options;
 var builder = WebApplication.CreateBuilder(args);
 
 //DI service controller
@@ -12,6 +15,13 @@ string connectionString = builder.Configuration.GetConnectionString("db_net08_de
 builder.Services.AddDbContext<DOTNET08_DB_DEMOContext>((options =>
     options.UseSqlServer(connectionString)
 ));
+
+string connectionCybersoftMarketPlace = builder.Configuration.GetConnectionString("db_cybersoft_marketplace");
+builder.Services.AddDbContext<CybersoftMarketPlaceContext>((options =>
+    options.UseSqlServer(connectionCybersoftMarketPlace).UseLazyLoadingProxies(false)
+));
+
+
 
 
 /*addscope: dbcontext -> 1 request lifetime,
