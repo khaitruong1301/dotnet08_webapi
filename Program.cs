@@ -3,6 +3,7 @@ using be_webapi.models.db_cybersoft_marketplace;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Proxies;
 using Microsoft.Extensions.Options;
+using be_webapi.Models.BankDB;
 var builder = WebApplication.CreateBuilder(args);
 
 //DI service controller
@@ -16,11 +17,17 @@ builder.Services.AddDbContext<DOTNET08_DB_DEMOContext>((options =>
     options.UseSqlServer(connectionString)
 ));
 
+
+
 string connectionCybersoftMarketPlace = builder.Configuration.GetConnectionString("db_cybersoft_marketplace");
 builder.Services.AddDbContext<CybersoftMarketPlaceContext>((options =>
     options.UseSqlServer(connectionCybersoftMarketPlace).UseLazyLoadingProxies(false)
 ));
 
+string connectionBankDb = builder.Configuration.GetConnectionString("db_bankdb");
+builder.Services.AddDbContext<BankDBContext>((options =>
+    options.UseSqlServer(connectionBankDb).UseLazyLoadingProxies(false)
+));
 
 
 
