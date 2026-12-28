@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 
-namespace be_webapi.models.db_dotnet_demo_db_first;
+namespace be_webapi.Models.db_dotnet_demo_db_first;
 
 public partial class QuanLyNhanVienContext : DbContext
 {

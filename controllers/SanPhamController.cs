@@ -23,6 +23,7 @@ namespace be_webapi.Controllers
         public async Task<ActionResult> getAll()
         {
             IEnumerable<SanPham> sanPhams = _context.SanPhams.ToList();
+            
             return Ok(sanPhams);
         }
 

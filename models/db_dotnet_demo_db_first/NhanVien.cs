@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace be_webapi.models.db_dotnet_demo_db_first;
+namespace be_webapi.Models.db_dotnet_demo_db_first;
 
 public partial class NhanVien
 {

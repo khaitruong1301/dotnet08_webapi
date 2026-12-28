@@ -29,6 +29,8 @@ public partial class CybersoftMarketPlaceContext : DbContext
 
     public virtual DbSet<GetAllProductDetailsViewDemo> GetAllProductDetailsViewDemos { get; set; }
 
+    public virtual DbSet<GetProductDetailCategory> GetProductDetailCategories { get; set; }
+
     public virtual DbSet<Message> Messages { get; set; }
 
     public virtual DbSet<Order> Orders { get; set; }
@@ -165,6 +167,20 @@ public partial class CybersoftMarketPlaceContext : DbContext
             entity.Property(e => e.ProductName).HasMaxLength(200);
             entity.Property(e => e.ProductVariantName).HasMaxLength(200);
             entity.Property(e => e.ShopName).HasMaxLength(200);
+        });
+
+        modelBuilder.Entity<GetProductDetailCategory>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToView("getProductDetailCategory");
+
+            entity.Property(e => e.CategoryName).HasMaxLength(200);
+            entity.Property(e => e.DisplayPrice).HasColumnType("decimal(18, 2)");
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Name)
+                .HasMaxLength(200)
+                .HasColumnName("name");
         });
 
         modelBuilder.Entity<Message>(entity =>
